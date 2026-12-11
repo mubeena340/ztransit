@@ -1,9 +1,13 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import AdmZip from 'adm-zip';
 
 const INDIA_GTFS_RAW_BASE = 'https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main';
-const CACHE_DIR = path.resolve(process.cwd(), '.gtfs_cache');
+const CACHE_DIR =
+  process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join(os.tmpdir(), 'ztransit_gtfs_cache')
+    : path.resolve(process.cwd(), '.gtfs_cache');
 
 // In-memory parsed GTFS index per cityId
 const cityGtfsCache = new Map();

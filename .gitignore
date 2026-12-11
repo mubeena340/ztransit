@@ -3,5 +3,6 @@ dist/
 .env
 backend/.env
 backend/.gtfs_cache/
+.netlify/
 *.log
 .DS_Store
