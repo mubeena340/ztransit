@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "ZTransit India — Public Transport Assistant",
+    "_postman_id": "a7b8c9d0-1122-4455-8899-ztransit0001",
+    "description": "Postman collection for testing ZTransit India backend endpoints and underlying open-source third-party APIs (Overpass, Nominatim, OSRM, Transitland).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "city", "value": "chennai" }
+  ],
+  "item": [
+    {
+      "name": "ZTransit Backend",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "List Supported Indian Cities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/cities"
+          }
+        },
+        {
+          "name": "Search Bus Stops (Chennai)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stops?city=chennai&q=adyar&limit=25"
+          }
+        },
+        {
+          "name": "Search Bus Routes (Chennai)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/routes?city=chennai&q=&limit=20"
+          }
+        },
+        {
+          "name": "Search Bus Stops (Delhi)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stops?city=delhi&q=kashmere&limit=25"
+          }
+        },
+        {
+          "name": "Search Bus Stops (Bengaluru)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stops?city=bengaluru&q=majestic&limit=25"
+          }
+        },
+        {
+          "name": "Search Bus Stops (Mumbai)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stops?city=mumbai&q=dadar&limit=25"
+          }
+        },
+        {
+          "name": "Search Bus Stops (Hyderabad)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stops?city=hyderabad&q=secunderabad&limit=25"
+          }
+        },
+        {
+          "name": "Calculate Journey (Chennai Central to Adyar)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/journey?city=chennai&from=Chennai%20Central&to=Adyar"
+          }
+        },
+        {
+          "name": "Live Bus Feed Status (Delhi)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/live?city=delhi"
+          }
+        },
+        {
+          "name": "Traffic & Roadworks (Chennai)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/traffic?city=chennai"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct Third-Party APIs",
+      "item": [
+        {
+          "name": "Nominatim Geocode (Chennai Central)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "User-Agent", "value": "ZTransit-India/1.0" }
+            ],
+            "url": "https://nominatim.openstreetmap.org/search?q=Chennai%20Central%2C%20India&format=jsonv2&limit=3"
+          }
+        },
+        {
+          "name": "OSRM Route (Chennai Central to Adyar)",
+          "request": {
+            "method": "GET",
+            "url": "https://router.project-osrm.org/route/v1/driving/80.2750,13.0827;80.2565,13.0012?overview=full&geometries=geojson"
+          }
+        },
+        {
+          "name": "Overpass API (Chennai Bus Stops Sample)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "data",
+                  "value": "[out:json][timeout:15];node[\"highway\"=\"bus_stop\"](13.00,80.20,13.10,80.28);out body 10;"
+                }
+              ]
+            },
+            "url": "https://overpass-api.de/api/interpreter"
+          }
+        }
+      ]
+    }
+  ]
+}
